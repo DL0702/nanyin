@@ -1,0 +1,25 @@
+[meta]
+name=插画21
+[window]
+bg=gradient(#c5d49a,#c5d49a,180)
+bgImage=img\skin-21.jpg
+subjBox=0.550,0.000,0.450,0.983
+border=#a5b362
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=(165, 179, 98)
+highlight=(165, 179, 98)
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#a5b362
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

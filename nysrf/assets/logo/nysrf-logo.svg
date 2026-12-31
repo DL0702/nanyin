@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>nysrf 拼音 · NY 毛笔字标</title>
+  <defs>
+    <!-- 墨色：笔触用（微渐变，重现墨的浓淡） -->
+    <linearGradient id="inkStroke" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="420">
+      <stop offset="0" stop-color="#232323"/>
+      <stop offset="0.55" stop-color="#141414"/>
+      <stop offset="1" stop-color="#2b2b2b"/>
+    </linearGradient>
+    <!-- 底部水墨 -->
+    <linearGradient id="inkgrad" gradientUnits="userSpaceOnUse" x1="0" y1="404" x2="0" y2="468">
+      <stop offset="0" stop-color="#161616"/>
+      <stop offset="1" stop-color="#3d3d3d"/>
+    </linearGradient>
+    <!-- 左臂飞白丝（灰，叠在笔触内模拟干笔） -->
+    <linearGradient id="feibai" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="420">
+      <stop offset="0" stop-color="#cfcfcf"/>
+      <stop offset="1" stop-color="#e6e6e6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 纯白背景 -->
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <!-- 底部水墨飞白（保持不变） -->
+  <path d="M 66 420 C 96 402, 150 396, 205 406 C 258 414, 316 398, 372 406 C 416 412, 446 424, 438 440 C 424 458, 366 466, 312 458 C 262 452, 210 462, 162 454 C 120 448, 80 452, 66 442 Z" fill="#2a2a2a" opacity="0.12"/>
+  <path d="M 74 428 C 90 410, 130 402, 170 410 C 210 418, 250 404, 292 408 C 334 412, 372 400, 408 412 C 434 420, 444 434, 436 446 C 420 462, 372 466, 330 460 C 288 454, 246 464, 204 458 C 162 452, 118 458, 92 448 C 72 440, 64 436, 74 428 Z" fill="url(#inkgrad)" opacity="0.92"/>
+  <path d="M 128 426 C 180 420, 244 424, 304 420 L 302 425 C 244 429, 184 427, 130 431 Z" fill="#FFFFFF" opacity="0.78"/>
+  <path d="M 160 440 C 220 434, 290 438, 350 434 L 348 439 C 290 443, 222 441, 162 445 Z" fill="#FFFFFF" opacity="0.6"/>
+  <path d="M 210 414 C 250 410, 300 412, 340 410 L 339 414 C 300 416, 252 416, 212 418 Z" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="452" cy="430" r="5" fill="#1c1c1c" opacity="0.85"/>
+  <circle cx="464" cy="446" r="2.6" fill="#2e2e2e" opacity="0.7"/>
+  <circle cx="444" cy="398" r="2.8" fill="#222" opacity="0.6"/>
+  <circle cx="58" cy="440" r="4" fill="#242424" opacity="0.8"/>
+  <circle cx="50" cy="422" r="2.2" fill="#333" opacity="0.6"/>
+  <circle cx="472" cy="452" r="1.8" fill="#333" opacity="0.5"/>
+
+  <!-- 左侧 N：纯黑粗体（保持不变） -->
+  <path d="M 103 372 L 103 128 L 219 372 L 219 128"
+        fill="none" stroke="#101010" stroke-width="48"
+        stroke-linecap="butt" stroke-linejoin="miter"/>
+
+  <!-- Y：毛笔书法三笔（左锋 / 右锋 / 竖按收笔入墨） -->
+  <g fill="url(#inkStroke)">
+    <!-- 左锋：起笔重、向右下收细 -->
+    <path d="M 234 108
+             C 254 104, 272 112, 286 128
+             C 300 146, 314 172, 330 200
+             C 338 214, 344 228, 346 240
+             C 347 248, 344 252, 338 252
+             C 330 250, 322 244, 314 232
+             C 298 208, 280 180, 262 152
+             C 250 132, 240 116, 234 108 Z"/>
+    <!-- 右锋：从右上向交点压笔 -->
+    <path d="M 386 102
+             C 402 96, 416 102, 414 116
+             C 410 140, 396 172, 376 202
+             C 366 218, 354 232, 344 242
+             C 338 248, 332 246, 330 240
+             C 330 232, 334 224, 342 212
+             C 356 190, 368 162, 376 138
+             C 381 122, 384 108, 386 102 Z"/>
+    <!-- 竖按：接两锋交点，加重下行，收笔出飞白分叉探入墨渍 -->
+    <path d="M 312 238
+             C 322 232, 336 232, 344 242
+             C 352 268, 356 304, 352 340
+             C 350 366, 345 388, 339 400
+             L 344 412
+             C 340 410, 335 408, 332 404
+             L 326 414
+             C 322 408, 319 400, 318 390
+             C 314 352, 310 300, 307 258
+             C 308 246, 309 240, 312 238 Z"/>
+  </g>
+
+  <!-- 飞白丝：叠在笔触内的浅色干笔纹理 -->
+  <g fill="#d9d9d9">
+    <path d="M 258 138 C 272 158, 286 182, 300 204 L 306 214 C 292 190, 278 166, 264 146 Z" opacity="0.55"/>
+    <path d="M 396 122 C 390 142, 380 166, 368 190 L 362 200 C 374 176, 384 152, 390 130 Z" opacity="0.5"/>
+    <path d="M 340 280 C 344 312, 344 344, 340 372 L 334 372 C 338 344, 337 312, 333 282 Z" opacity="0.45"/>
+  </g>
+  <!-- 笔锋起笔的须边（细墨丝） -->
+  <g stroke="#232323" opacity="0.6">
+    <path d="M 240 112 L 234 104" fill="none" stroke-width="2"/>
+    <path d="M 252 110 L 248 102" fill="none" stroke-width="1.6"/>
+    <path d="M 392 108 L 400 100" fill="none" stroke-width="2"/>
+  </g>
+  <!-- 收笔飞溅墨点 -->
+  <circle cx="336" cy="420" r="2.4" fill="#1c1c1c" opacity="0.7"/>
+  <circle cx="350" cy="416" r="1.6" fill="#2a2a2a" opacity="0.6"/>
+</svg>

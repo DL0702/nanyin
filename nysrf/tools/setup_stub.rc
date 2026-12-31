@@ -1,0 +1,22 @@
+#include <windows.h>
+IDI_ICON1 ICON "..\\assets\\icons\\nysrf.ico"
+1 VERSIONINFO
+FILEVERSION 1,0,1,0
+PRODUCTVERSION 1,0,1,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404b0"
+    BEGIN
+      VALUE "FileDescription", "nysrf 拼音输入法 安装程序"
+      VALUE "ProductName", "nysrf Pinyin IME"
+      VALUE "FileVersion", "1.0.1.0"
+      VALUE "ProductVersion", "1.0.1.0"
+      VALUE "OriginalFilename", "nysrf-1.0.1-setup.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0804, 1200
+  END
+END

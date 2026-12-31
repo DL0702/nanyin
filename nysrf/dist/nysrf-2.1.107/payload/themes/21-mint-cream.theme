@@ -1,0 +1,23 @@
+[meta]
+name=薄荷奶绿
+[window]
+bg=gradient(#f0faf4,#d8f3e3,180)
+border=#bfe8d2
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#2a9d6e
+highlight=#34c08b
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#2f4a3e
+firstColor=#34c08b
+numberColor=#8fb8a3
+divider=#302A3140
+selectStyle=tint

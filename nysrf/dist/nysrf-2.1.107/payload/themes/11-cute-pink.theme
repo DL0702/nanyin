@@ -1,0 +1,24 @@
+[meta]
+name=可爱粉
+[window]
+bg=gradient(#fff0f5,#ffd9e8,180)
+bgImage=img\cute-zombie.jpg
+border=#ffc2d6
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#e8628c
+highlight=#ff5f9e
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#7a4a5c
+firstColor=#ff5f9e
+numberColor=#d98aa8
+divider=#30a06078
+selectStyle=tint

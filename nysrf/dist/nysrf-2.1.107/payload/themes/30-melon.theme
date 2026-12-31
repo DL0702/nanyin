@@ -1,0 +1,23 @@
+[meta]
+name=蜜瓜苏打
+[window]
+bg=gradient(#f0fcf5,#ccf5dd,180)
+border=#b0ecc9
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#35a878
+highlight=#4dd0a0
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#2f4f42
+firstColor=#4dd0a0
+numberColor=#92c4ad
+divider=#302A3140
+selectStyle=tint

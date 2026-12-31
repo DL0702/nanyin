@@ -1,0 +1,25 @@
+[meta]
+name=天台晚风
+[window]
+bg=gradient(#fbf6ef,#fbf6ef,180)
+bgImage=img\rooftop.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#9c7b55
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#9c7b55
+highlight=#9c7b55
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#9c7b55
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

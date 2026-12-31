@@ -1,0 +1,23 @@
+[meta]
+name=柠檬气泡
+[window]
+bg=gradient(#fffdf0,#fff3c4,180)
+border=#ffe89a
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#d9a520
+highlight=#f5c542
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#5a5230
+firstColor=#f5c542
+numberColor=#c9b878
+divider=#302A3140
+selectStyle=tint

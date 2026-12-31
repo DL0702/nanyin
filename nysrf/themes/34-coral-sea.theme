@@ -1,0 +1,23 @@
+[meta]
+name=珊瑚海
+[window]
+bg=gradient(#fff5f2,#ffddd6,180)
+border=#ffc8bc
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#e05548
+highlight=#ff6f61
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#5a3d38
+firstColor=#ff6f61
+numberColor=#cc9a92
+divider=#302A3140
+selectStyle=tint

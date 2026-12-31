@@ -1,0 +1,23 @@
+[meta]
+name=蜜桃气泡
+[window]
+bg=gradient(#fff5f0,#ffe0d0,180)
+border=#ffcdb8
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#e5654a
+highlight=#ff8a65
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#5a3d33
+firstColor=#ff8a65
+numberColor=#c9a294
+divider=#302A3140
+selectStyle=tint

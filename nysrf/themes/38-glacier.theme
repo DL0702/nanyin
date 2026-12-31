@@ -1,0 +1,23 @@
+[meta]
+name=冰川白
+[window]
+bg=gradient(#f8fcfe,#e8f4f8,180)
+border=#d4eaf2
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#2f96b0
+highlight=#4fb3c9
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#33454c
+firstColor=#4fb3c9
+numberColor=#92b5bd
+divider=#302A3140
+selectStyle=tint

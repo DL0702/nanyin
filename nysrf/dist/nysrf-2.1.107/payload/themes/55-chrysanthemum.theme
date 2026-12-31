@@ -1,0 +1,25 @@
+[meta]
+name=国风秋菊
+[window]
+bg=gradient(#f7f0e9,#f7f0e9,180)
+bgImage=img\chrysanthemum.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#b79357
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#b79357
+highlight=#b79357
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#b79357
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

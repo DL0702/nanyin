@@ -1,0 +1,16 @@
+EXPORTS
+    ImeInquire
+    ImeConfigure
+    ImeConversionList
+    ImeDestroy
+    ImeEscape
+    ImeProcessKey
+    ImeSelect
+    ImeSetActiveContext
+    ImeToAsciiEx
+    NotifyIME
+    ImeRegisterWord
+    ImeUnregisterWord
+    ImeGetRegisterWordStyle
+    ImeEnumRegisterWord
+    ImeSetCompositionString

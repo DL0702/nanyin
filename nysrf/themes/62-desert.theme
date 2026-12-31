@@ -1,0 +1,25 @@
+[meta]
+name=大漠孤烟
+[window]
+bg=gradient(#f2e2d3,#f2e2d3,180)
+bgImage=img\desert.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#b4875c
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#b4875c
+highlight=#b4875c
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#b4875c
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

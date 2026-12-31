@@ -1,0 +1,23 @@
+[meta]
+name=焦糖布丁
+[window]
+bg=gradient(#fff8f0,#ffe8cc,180)
+border=#ffdcb0
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#c47a3a
+highlight=#e8934a
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#54402f
+firstColor=#e8934a
+numberColor=#c4a888
+divider=#302A3140
+selectStyle=tint

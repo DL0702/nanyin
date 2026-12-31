@@ -1,0 +1,23 @@
+[meta]
+name=蓝莓夜曲
+[window]
+bg=gradient(#f5f5ff,#dcdcff,180)
+border=#c8c8f5
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#4a5ab0
+highlight=#5c6bc0
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#333a54
+firstColor=#5c6bc0
+numberColor=#9a9cc4
+divider=#302A3140
+selectStyle=tint

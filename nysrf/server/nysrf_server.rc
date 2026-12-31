@@ -1,0 +1,14 @@
+// nysrf_server.exe（引擎/托盘宿主）的资源脚本。
+//
+// 托盘图标原来取的是 LoadIconW(nullptr, IDI_APPLICATION) —— 系统的**通用应用图标**，
+// 所以托盘上跟输入法没有任何关系。这里放本项目的 logo，由 main.cpp 按 ID 加载。
+//
+// 用 nysrf-tray.ico：它是给 16/24/32 px 优化的版本（对 alpha 做过膨胀 + 提对比），
+// 直接拿精细版缩小到 16px 笔锋会糊。
+
+#include <windows.h>
+
+// 与 server/main.cpp 里的 IDI_NYSRF_TRAY 一致
+#define IDI_NYSRF_TRAY 201
+
+IDI_NYSRF_TRAY ICON "..\\assets\\icons\\nysrf-tray.ico"

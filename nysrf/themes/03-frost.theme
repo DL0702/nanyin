@@ -1,0 +1,23 @@
+[meta]
+name=毛玻璃浅色
+[window]
+bg=#c8fafafd
+border=#ccffffff
+radius=14
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#0063d1
+highlight=#0a84ff
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#1d1d1f
+firstColor=#0a84ff
+numberColor=#8e8e93
+divider=#20000000
+firstGradient=none

@@ -1,0 +1,23 @@
+[meta]
+name=石墨夜幕
+[window]
+bg=gradient(#2a2d34,#1f2228,180)
+border=#3a3f48
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#7cb8f0
+highlight=#64b5f6
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#d8dee6
+firstColor=#64b5f6
+numberColor=#6a7583
+divider=#302A3140
+selectStyle=tint

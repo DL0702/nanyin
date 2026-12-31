@@ -1,0 +1,25 @@
+[meta]
+name=插画16
+[window]
+bg=gradient(#daf0ef,#daf0ef,180)
+bgImage=img\skin-16.jpg
+subjBox=0.600,0.000,0.400,1.000
+border=#5c86b7
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=(92, 134, 183)
+highlight=(92, 134, 183)
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#5c86b7
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

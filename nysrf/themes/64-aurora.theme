@@ -1,0 +1,25 @@
+[meta]
+name=极光之夜
+[window]
+bg=gradient(#cbd7e0,#cbd7e0,180)
+bgImage=img\aurora.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#33697b
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#33697b
+highlight=#33697b
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#33697b
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

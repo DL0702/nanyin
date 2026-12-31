@@ -1,0 +1,25 @@
+[meta]
+name=松间晨雾
+[window]
+bg=gradient(#e6eae9,#e6eae9,180)
+bgImage=img\pine-mist.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#396068
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#396068
+highlight=#396068
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#396068
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

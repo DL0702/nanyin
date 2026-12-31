@@ -1,0 +1,9 @@
+nysrf/build/
+nysrf/build32/
+nysrf/.vs/
+nysrf/.tmp/
+nysrf/.backup/
+*.user
+*.log
+*.obj
+*.pdb

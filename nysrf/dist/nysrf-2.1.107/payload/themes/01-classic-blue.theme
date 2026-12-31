@@ -1,0 +1,23 @@
+[meta]
+name=经典蓝
+[window]
+bg=gradient(#ffffff,#eef4fd,180)
+border=#c7d9f2
+radius=12
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#2b5cb8
+highlight=#2f6fe4
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#2f3540
+firstColor=#2f6fe4
+numberColor=#8a97a8
+divider=#28405c78
+firstGradient=none

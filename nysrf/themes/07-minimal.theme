@@ -1,0 +1,23 @@
+[meta]
+name=极简墨白
+[window]
+bg=solid(#ffffff)
+border=#e7e7e7
+radius=4
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#555555
+highlight=#111111
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#222222
+firstColor=#111111
+numberColor=#a8a8a8
+divider=#14e0e0e0
+firstGradient=none

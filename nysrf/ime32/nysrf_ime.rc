@@ -1,0 +1,43 @@
+// nysrf_ime.rc - version resource for the IMM32 IME DLL.
+//
+// Why this file exists: Windows refuses an IMM32 IME whose DLL carries no version resource.
+// ImmInstallIME() failed with GetLastError 1813 (ERROR_RESOURCE_TYPE_NOT_FOUND) -- "the
+// specified resource type cannot be found in the image file" -- and LoadKeyboardLayout()
+// returned 0 for our KLID even though the DLL itself loads fine (LoadLibraryW succeeds and
+// all required exports resolve). Adding VS_VERSION_INFO fixes that class of failure.
+//
+// MSDN on ImmInstallIME: the IME file must contain a version resource; the installer uses it
+// (among other things) to name the layout, so this is not just cosmetic.
+//
+// Keep the file ASCII-only.
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+  FILEVERSION     1,0,1,0
+  PRODUCTVERSION  1,0,1,0
+  FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+  FILEFLAGS       0x0L
+  FILEOS          VOS_NT_WINDOWS32
+  FILETYPE        VFT_DLL
+  FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    // 0804 = zh-CN, 04b0 = Unicode
+    BLOCK "080404b0"
+    BEGIN
+      VALUE "CompanyName",      "nysrf"
+      VALUE "FileDescription",  "nysrf Pinyin IME (IMM32 channel)"
+      VALUE "FileVersion",      "1.0.1.0"
+      VALUE "InternalName",     "nysrf.ime"
+      VALUE "LegalCopyright",   "nysrf"
+      VALUE "OriginalFilename", "nysrf.ime"
+      VALUE "ProductName",      "nysrf Pinyin"
+      VALUE "ProductVersion",   "1.0.1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x804, 1200
+  END
+END

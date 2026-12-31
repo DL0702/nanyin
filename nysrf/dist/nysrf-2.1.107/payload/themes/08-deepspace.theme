@@ -1,0 +1,23 @@
+[meta]
+name=深空科技
+[window]
+bg=gradient(#0c1526,#0f1f3a,135)
+border=#1f3d63
+radius=10
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#67d8ec
+highlight=#2dd4ee
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#d9e8f7
+firstColor=#2dd4ee
+numberColor=#6d8aa9
+divider=#1f3d6386
+firstGradient=none

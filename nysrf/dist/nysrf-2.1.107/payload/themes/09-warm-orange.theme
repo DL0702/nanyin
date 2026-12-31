@@ -1,0 +1,23 @@
+[meta]
+name=暖阳橙
+[window]
+bg=gradient(#fffaf1,#fdf0dc,180)
+border=#f1debd
+radius=12
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#c96a1e
+highlight=#ea7a23
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#503c28
+firstColor=#ea7a23
+numberColor=#b39872
+divider=#28503c28
+firstGradient=none

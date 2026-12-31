@@ -1,0 +1,23 @@
+[meta]
+name=樱花粉
+[window]
+bg=gradient(#fff6f8,#ffe9ef,180)
+border=#f7d2dd
+radius=14
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#d94f79
+highlight=#ec5f8a
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#553341
+firstColor=#ec5f8a
+numberColor=#c08ba0
+divider=#28553341
+firstGradient=none

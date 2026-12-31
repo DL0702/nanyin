@@ -1,0 +1,25 @@
+[meta]
+name=林间小鹿
+[window]
+bg=gradient(#657e9a,#657e9a,180)
+bgImage=img\deer.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#29496e
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#29496e
+highlight=#29496e
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#F2F2F2
+firstColor=#29496e
+numberColor=#9AA0A6
+divider=#302A3140
+selectStyle=tint

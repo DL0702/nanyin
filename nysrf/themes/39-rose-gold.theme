@@ -1,0 +1,23 @@
+[meta]
+name=玫瑰金
+[window]
+bg=gradient(#fff8f5,#ffe8dc,180)
+border=#f8d4c0
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#c96f4a
+highlight=#e08e6d
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#543f36
+firstColor=#e08e6d
+numberColor=#c49a88
+divider=#302A3140
+selectStyle=tint

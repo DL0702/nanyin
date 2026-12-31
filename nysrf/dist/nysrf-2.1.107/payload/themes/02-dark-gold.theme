@@ -1,0 +1,23 @@
+[meta]
+name=暗夜黑金
+[window]
+bg=gradient(#2a2a30,#1e1e23,180)
+border=#40404a
+radius=10
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#c9ab68
+highlight=#d9a441
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#ece7db
+firstColor=#d9a441
+numberColor=#8f887a
+divider=#1740404a
+firstGradient=none

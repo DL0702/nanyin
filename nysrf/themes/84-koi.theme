@@ -1,0 +1,25 @@
+[meta]
+name=和风锦鲤
+[window]
+bg=gradient(#f6f5f2,#f6f5f2,180)
+bgImage=img\koi.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#4982b6
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#4982b6
+highlight=#4982b6
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#4982b6
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

@@ -1,0 +1,23 @@
+[meta]
+name=海洋之心
+[window]
+bg=gradient(#f0f8ff,#d6ecff,180)
+border=#b8dcff
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#2a7fd4
+highlight=#3b9eff
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#2f4155
+firstColor=#3b9eff
+numberColor=#8fb3cc
+divider=#302A3140
+selectStyle=tint

@@ -1,0 +1,25 @@
+[meta]
+name=国风荷塘
+[window]
+bg=gradient(#b3c2e0,#b3c2e0,180)
+bgImage=img\lotus.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#3e5a85
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#3e5a85
+highlight=#3e5a85
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#3e5a85
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

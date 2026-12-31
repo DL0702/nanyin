@@ -1,0 +1,23 @@
+[meta]
+name=樱花落
+[window]
+bg=gradient(#fff0f8,#ffdceb,180)
+border=#ffc8dd
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#e85c94
+highlight=#ff7ba8
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#5c3a4a
+firstColor=#ff7ba8
+numberColor=#cc94ab
+divider=#302A3140
+selectStyle=tint

@@ -1,0 +1,18 @@
+build/
+build32/
+.vs/
+*.user
+*.log
+*.obj
+*.pdb
+assets/dict/essay.txt
+assets/dict/essay_blob.json
+data/test_userdict.txt
+
+# 打包中间目录（载荷与 data/ 重复，不要入库）
+dist/nysrf-*-setup-stage/
+dist/nysrf-1.0.0/
+
+# IExpress 的临时 CAB（不应出现在仓库根目录）
+~.CAB
+*.CAB

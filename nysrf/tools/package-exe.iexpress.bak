@@ -1,0 +1,165 @@
+#Requires -Version 5.1
+<#
+  nysrf 拼音输入法 - 生成单文件 EXE 安装包（双击安装）
+
+  用 Windows 自带的 IExpress（%SystemRoot%\System32\iexpress.exe），不需要 NSIS/Inno/7-Zip。
+
+  踩过的三个坑（已固化在这里，别再改回去）：
+    1. SED 必须用 CRLF 换行 —— 裸 LF 会让 iexpress 静默失败（exit=1 且什么都不生成）。
+    2. SED 必须有 TargetName（输出路径），否则同样静默失败。
+    3. [Strings] 里每个 FILE<n> 只能出现一次；重复定义也会失败。
+  另外 IExpress 的 SourceFiles 不支持子目录（会压平），所以载荷打包成一个 payload.zip，
+  由 install.ps1 用 Expand-Archive 展开，这样 themes 目录结构得以保留。
+
+  产物：dist\nysrf-<版本>-setup.exe
+  双击 -> 自解压到临时目录 -> 跑 install.cmd -> install.ps1 请求 UAC -> 安装完成。
+#>
+param(
+  [string]$Version = '1.0.0',
+  [switch]$KeepStage
+)
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
+$distRoot = Join-Path $root 'dist'
+$stage = Join-Path $distRoot ('nysrf-' + $Version + '-setup-stage')
+$zip = Join-Path $distRoot ('nysrf-' + $Version + '.zip')
+$outExe = Join-Path $distRoot ('nysrf-' + $Version + '-setup.exe')
+
+Write-Host '先重新生成 ZIP 绿色包（保证里面的脚本是最新版）...'
+& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'tools\package.ps1') -Version $Version -KeepFolder | Out-Null
+if (-not (Test-Path $zip)) { throw ('没有 ' + $zip) }
+
+if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+New-Item -ItemType Directory -Path $stage -Force | Out-Null
+$unz = Join-Path $stage 'z'
+Expand-Archive -Path $zip -DestinationPath $unz -Force
+Compress-Archive -Path (Join-Path $unz 'payload\*') -DestinationPath (Join-Path $stage 'payload.zip') -Force
+Remove-Item $unz -Recurse -Force
+# 早检查：payload.zip 正常约 2.4 MB。Compress-Archive 偶发只把一小部分打进去
+# （实测出过 0.14 MB 的包，最终 EXE 缺载荷、发出去等于装不上）。在源头先拦一道，
+# 比等到 iexpress 出包后再发现省事得多。
+$pz = Join-Path $stage 'payload.zip'
+if (-not (Test-Path $pz) -or (Get-Item $pz).Length -lt 1MB) {
+  throw ('payload.zip 只有 ' + [math]::Round((Get-Item $pz).Length / 1MB, 2) + ' MB，压缩没成功；重跑一次即可')
+}
+foreach ($n in @('install.cmd', 'install.ps1', 'uninstall.ps1', 'README.txt')) {
+  Copy-Item (Join-Path $root ('install\' + $n)) $stage -Force
+}
+
+$files = @(Get-ChildItem $stage -File | Sort-Object Name)
+if ($files.Count -eq 0) { throw '源目录为空' }
+$strings = @(); $srclist = @()
+for ($i = 0; $i -lt $files.Count; $i++) {
+  $strings += ('FILE{0}={1}' -f $i, $files[$i].Name)
+  $srclist += ('%FILE{0}%=' -f $i)
+}
+$sedLines = @(
+  '[Version]'
+  'Class=IEXPRESS'
+  'SEDVersion=3'
+  '[Options]'
+  'PackagePurpose=InstallApp'
+  'ShowInstallProgramWindow=1'
+  'HideExtractAnimation=1'
+  'UseLongFileName=1'
+  'InsideCompressed=0'
+  'CAB_FixedSize=0'
+  'CAB_ResvCodeSigning=0'
+  'RebootMode=N'
+  ('TargetName=' + $outExe)
+  'FriendlyName=nysrf Pinyin IME'
+  'AppLaunched=install.cmd'
+  'PostInstallCmd=<None>'
+  'SourceFiles=SourceFiles'
+  '[Strings]'
+) + $strings + @(
+  '[SourceFiles]'
+  ('SourceFiles0=' + $stage + '\')
+  '[SourceFiles0]'
+) + $srclist
+$sed = ($sedLines -join "`r`n") + "`r`n"
+$sedPath = Join-Path $stage 'nysrf.sed'
+[System.IO.File]::WriteAllText($sedPath, $sed, [System.Text.Encoding]::Default)
+
+$bareLf = ([regex]::Matches($sed, "(?<!`r)`n")).Count
+Write-Host ''
+Write-Host ('=== 生成单文件安装包 nysrf ' + $Version + ' ===') -ForegroundColor Cyan
+Write-Host ('  文件 : ' + (($files | ForEach-Object { $_.Name }) -join ', '))
+Write-Host ('  SED  : ' + $sed.Length + ' chars, bare LF = ' + $bareLf)
+
+$iexpress = Join-Path $env:SystemRoot 'System32\iexpress.exe'
+if (-not (Test-Path $iexpress)) { throw 'no iexpress.exe' }
+if (Test-Path $outExe) { Remove-Item $outExe -Force }
+# iexpress 会在**当前目录**留下 ~.CAB 临时文件，所以把工作目录切到中间目录
+# （中间目录最后会被删掉），免得污染仓库根目录。
+Push-Location $stage
+try { & $iexpress /N /Q $sedPath
+# 取证 + 关键修复：iexpress 是 GUI 程序，& 调用可能**提前返回**，真正的打包还在后台跑。
+# 之前"自动换图标偶发不生效"就是撞上了这时还占着文件的 exe。
+$still = @(Get-Process iexpress -ErrorAction SilentlyContinue).Count
+Write-Host ('  iexpress 返回时仍有 ' + $still + ' 个 iexpress 进程在跑')
+# 注意：iexpress 常常**一直不退出**（后台常驻），所以这里只能限时等一小会儿，
+# 真正的判据是"输出文件写完 + 能被独占打开"，不能靠进程退出。
+for ($i = 0; $i -lt 30; $i++) {
+  if (-not (Get-Process iexpress -ErrorAction SilentlyContinue)) { break }
+  Start-Sleep -Milliseconds 500
+} } finally { Pop-Location }
+# iexpress 是**异步**写文件的：它返回后 exe 可能还在长。只等"文件出现"不够 ——
+# 实测会量到写了一半的文件（0.14 MB），于是下游的"载荷太小"防呆误报成失败。
+# 这里等文件**大小稳定**（连续两次一样且能独占打开）才算写完。
+for ($i = 0; $i -lt 60; $i++) {
+  if (Test-Path $outExe) {
+    $s1 = (Get-Item $outExe).Length
+    Start-Sleep -Milliseconds 600
+    # 注意括号：不写成 (Test-Path $outExe -and ...) 的话，PowerShell 会把 -and 当成
+# Test-Path 的参数名，直接报 "A parameter cannot be found that matches parameter name 'and'"
+# —— 这个错误曾让脚本在这里中断，后面的载荷防呆和换图标都跑不到，
+# 表现出来就像"自动换图标偶发不生效"。
+    if ((Test-Path $outExe) -and ((Get-Item $outExe).Length -eq $s1) -and ($s1 -gt 0)) {
+      try { $fs = [System.IO.File]::Open($outExe, 'Open', 'Read', 'None'); $fs.Close(); break } catch { }
+    }
+  } else { Start-Sleep -Milliseconds 500 }
+}
+if (-not (Test-Path $outExe)) { throw ('iexpress failed, SED kept at ' + $sedPath) }
+# 合理性检查：载荷约 6 MB，压出来约 2.5 MB。出现过一次 EXE 只有 0.14 MB 的"假成功"
+# （payload.zip 没打进去），这种包发出去等于装不上，必须拦下来。
+$mb = (Get-Item $outExe).Length / 1MB
+if ($mb -lt 2.0) {
+  throw ('EXE 只有 ' + [math]::Round($mb, 2) + ' MB，载荷明显没打进去（应在 2.5 MB 左右）；中间目录留在 ' + $stage)
+}
+# 换安装包图标：IExpress 的 SED 没有设图标的选项，生成出来永远是它自带的通用图标
+# （NSIS/Inno/7-Zip 这类能直接设图标的打包器这台机器上都没装），所以打包后直接改
+# 生成出来的 exe 资源 —— tools/set-exe-icon.py 用 ctypes 调 Win32 资源 API，
+# 不需要额外的编译器或工具。
+$pyCands = @('D:\Python314\python.exe', "$env:LOCALAPPDATA\Programs\Python\Python314\python.exe", 'python.exe')
+$setIcon = Join-Path $root 'tools\set-exe-icon.py'
+$icoFile = Join-Path $root 'assets\icons\nysrf.ico'
+if ((Test-Path $setIcon) -and (Test-Path $icoFile)) {
+  $py = $null
+  foreach ($cand in $pyCands) {
+    if (Test-Path $cand) { $py = (Resolve-Path $cand).Path; break }
+    try { $py = (Get-Command $cand -ErrorAction Stop).Source; break } catch { }
+  }
+  if (-not $py) { throw '找不到 python，无法给安装包换图标' }
+  $sizeBefore = (Get-Item $outExe).Length
+  $injected = $false
+  foreach ($attempt in 1..6) {
+    & $py $setIcon $outExe $icoFile | Out-Null
+    Start-Sleep -Seconds 2
+    $sizeNow = (Get-Item $outExe).Length
+    if ($sizeNow -gt $sizeBefore) { $injected = $true; break }   # 写进图标资源后 exe 会变大
+    Write-Host ('    第 ' + $attempt + ' 次没生效（exe 仍 ' + $sizeNow + ' B），可能是 iexpress 还占着文件，稍等重试')
+    Write-Host ('  第 ' + $attempt + ' 次换图标没生效（' + $sizeNow + ' B），重试')
+  }
+  if (-not $injected) {
+    Write-Host ('  !! 换图标失败：试了 15 次都没写进去，exe 仍是 ' + (Get-Item $outExe).Length + ' B') -ForegroundColor Red
+    Write-Host '     手动补一次：python tools\set-exe-icon.py <exe> assets\icons\nysrf.ico'
+    throw '安装包图标注入失败'
+  }
+  Write-Host ('  已换成本项目 logo 图标（' + $sizeBefore + ' -> ' + (Get-Item $outExe).Length + ' B）')
+}
+
+Write-Host ''
+Write-Host ('EXE: ' + $outExe + '  (' + [math]::Round((Get-Item $outExe).Length / 1MB, 2) + ' MB)') -ForegroundColor Green
+if (-not $KeepStage) { Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue }

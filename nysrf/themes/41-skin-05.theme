@@ -1,0 +1,25 @@
+[meta]
+name=插画05
+[window]
+bg=gradient(#badefe,#badefe,180)
+bgImage=img\skin-05.jpg
+subjBox=0.704,0.000,0.296,1.000
+border=#3d4e70
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=(61, 78, 112)
+highlight=(61, 78, 112)
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#3d4e70
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

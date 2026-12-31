@@ -1,0 +1,14 @@
+// nysrf.dll（TSF 输入法本体）的资源脚本。
+//
+// 这里只有一个图标，但它很关键：Windows 的输入法列表（Win+Space）、任务栏输入指示器
+// 都从 **TIP 注册时给的 IconFile + IconIndex** 取图标，而 ime/reg.cpp 里
+// AddLanguageProfile(..., iconFile = 本 DLL 路径, iIconIndex = 0) 传的就是本 DLL 自己。
+// 所以 DLL 里第 0 个图标就是"这个输入法的 logo"。
+// 以前没有这个 .rc，DLL 里没有任何图标资源 -> 系统只能显示通用图标。
+
+#include <windows.h>
+
+// 与 ime/reg.cpp 的 IconIndex=0 对应：这是文件里第一个图标资源
+#define IDI_NYSRF_LOGO 101
+
+IDI_NYSRF_LOGO ICON "..\\assets\\icons\\nysrf.ico"

@@ -1,0 +1,25 @@
+[meta]
+name=国风梅花疏影
+[window]
+bg=gradient(#ede4e2,#ede4e2,180)
+bgImage=img\plum-blossom.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#e05548
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#e05548
+highlight=#e05548
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#e05548
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

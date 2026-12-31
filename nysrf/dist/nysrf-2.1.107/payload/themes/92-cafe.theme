@@ -1,0 +1,25 @@
+[meta]
+name=街边咖啡
+[window]
+bg=gradient(#fbf4f0,#fbf4f0,180)
+bgImage=img\cafe.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#496486
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#496486
+highlight=#496486
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#496486
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

@@ -1,0 +1,25 @@
+[meta]
+name=插画13
+[window]
+bg=gradient(#3b2087,#3b2087,180)
+bgImage=img\skin-13.jpg
+subjBox=0.500,0.000,0.500,1.000
+border=#40268e
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=(64, 38, 142)
+highlight=(64, 38, 142)
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#F2F2F2
+firstColor=#40268e
+numberColor=#9AA0A6
+divider=#302A3140
+selectStyle=tint

@@ -1,0 +1,23 @@
+[meta]
+name=草莓牛奶
+[window]
+bg=gradient(#fff0f5,#ffd6e5,180)
+border=#ffc0d4
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#e04a78
+highlight=#ff5c8a
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#5c3344
+firstColor=#ff5c8a
+numberColor=#cc8fa5
+divider=#302A3140
+selectStyle=tint

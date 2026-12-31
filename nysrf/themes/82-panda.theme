@@ -1,0 +1,25 @@
+[meta]
+name=竹林熊猫
+[window]
+bg=gradient(#e6efe0,#e6efe0,180)
+bgImage=img\panda.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#3b6f4b
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#3b6f4b
+highlight=#3b6f4b
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#3b6f4b
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

@@ -1,0 +1,23 @@
+[meta]
+name=蜜糖橘
+[window]
+bg=gradient(#fff9f0,#ffe9c7,180)
+border=#ffddad
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#e0821f
+highlight=#ff9f43
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#544332
+firstColor=#ff9f43
+numberColor=#c4ab8c
+divider=#302A3140
+selectStyle=tint

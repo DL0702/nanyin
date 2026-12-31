@@ -1,0 +1,25 @@
+[meta]
+name=赛博霓虹
+[window]
+bg=gradient(#f3f6fb,#f3f6fb,180)
+bgImage=img\cyber.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#397ab0
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#397ab0
+highlight=#397ab0
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#397ab0
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

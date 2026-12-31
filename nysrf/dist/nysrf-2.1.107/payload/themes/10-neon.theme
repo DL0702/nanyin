@@ -1,0 +1,23 @@
+[meta]
+name=幻彩霓虹
+[window]
+bg=gradient(#181127,#231738,135)
+border=#3e2c5e
+radius=14
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#b79bef
+highlight=#c084fc
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#ece5f8
+firstColor=#c084fc
+numberColor=#8a7aa8
+divider=#248a7aa8
+firstGradient=#a78bfa,#f472b6

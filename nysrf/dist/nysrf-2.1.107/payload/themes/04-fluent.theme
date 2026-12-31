@@ -1,0 +1,23 @@
+[meta]
+name=Fluent 云母
+[window]
+bg=solid(#f9f9f9)
+border=#dadada
+radius=8
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Segoe UI
+size=15
+color=#005ba1
+highlight=#0067c0
+[candidate]
+font=Segoe UI
+size=14
+firstSize=16
+color=#1b1b1b
+firstColor=#0067c0
+numberColor=#7a7a7a
+divider=#1f000000
+firstGradient=none

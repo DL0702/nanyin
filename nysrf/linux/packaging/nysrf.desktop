@@ -1,0 +1,8 @@
+﻿[Desktop Entry]
+Type=X-Fcitx5InputMethod
+Name=nysrf 拼音
+Name[zh_CN]=nysrf 拼音
+Comment=nysrf 拼音输入法
+Icon=nysrf
+Exec=nysrf-cli
+X-Fcitx5-UniqueName=nysrf

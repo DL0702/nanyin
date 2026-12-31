@@ -1,0 +1,25 @@
+[meta]
+name=插画07
+[window]
+bg=gradient(#feaf6f,#feaf6f,180)
+bgImage=img\skin-07.jpg
+subjBox=0.558,0.000,0.442,0.950
+border=#e05548
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=(224, 85, 72)
+highlight=(224, 85, 72)
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#3D3D3D
+firstColor=#e05548
+numberColor=#8C8C8C
+divider=#302A3140
+selectStyle=tint

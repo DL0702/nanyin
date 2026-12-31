@@ -1,0 +1,23 @@
+[meta]
+name=青柠汽水
+[window]
+bg=gradient(#f8fff0,#e5ffc2,180)
+border=#d4f59a
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#6da828
+highlight=#8bc34a
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#46522f
+firstColor=#8bc34a
+numberColor=#a8c488
+divider=#302A3140
+selectStyle=tint

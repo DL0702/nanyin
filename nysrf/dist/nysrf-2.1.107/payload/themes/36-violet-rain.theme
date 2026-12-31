@@ -1,0 +1,23 @@
+[meta]
+name=紫罗兰雨
+[window]
+bg=gradient(#faf5ff,#eedcff,180)
+border=#e0c8ff
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#8f5ce0
+highlight=#b388ff
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#493a5c
+firstColor=#b388ff
+numberColor=#ab9cc4
+divider=#302A3140
+selectStyle=tint

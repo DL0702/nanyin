@@ -1,0 +1,23 @@
+[meta]
+name=青竹
+[window]
+bg=gradient(#f5fcf8,#e9f6ef,180)
+border=#c8e7d6
+radius=12
+padX=10
+padY=8
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#12805b
+highlight=#0e9f6e
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#24413a
+firstColor=#0e9f6e
+numberColor=#8aa89b
+divider=#2824413a
+firstGradient=none

@@ -1,0 +1,25 @@
+[meta]
+name=深海鲸落
+[window]
+bg=gradient(#314e71,#314e71,180)
+bgImage=img\whale.jpg
+subjBox=0.283,0.000,0.717,1.000
+border=#1e3c61
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#1e3c61
+highlight=#1e3c61
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#F2F2F2
+firstColor=#1e3c61
+numberColor=#9AA0A6
+divider=#302A3140
+selectStyle=tint

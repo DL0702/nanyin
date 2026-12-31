@@ -1,0 +1,25 @@
+[meta]
+name=插画12
+[window]
+bg=gradient(#123a2d,#123a2d,180)
+bgImage=img\skin-12.jpg
+subjBox=0.500,0.017,0.500,0.983
+border=#388c69
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=(56, 140, 105)
+highlight=(56, 140, 105)
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#F2F2F2
+firstColor=#388c69
+numberColor=#9AA0A6
+divider=#302A3140
+selectStyle=tint

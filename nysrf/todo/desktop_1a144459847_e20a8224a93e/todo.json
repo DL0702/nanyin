@@ -1,0 +1,47 @@
+
+[
+  {
+    "id": "corpus",
+    "content": "补充/替换成覆盖目标句的口语语料，重建 bigram，验证\"要上班/上班了\"有统计",
+    "activeForm": "补充口语语料并重建 bigram",
+    "description": "获取或构造含\"我要上班/要上班/上班了\"等日常句的语料，追加到 data/corpus/corpus.txt，重跑 tools/build-bigram.py 重建 data/bigram.bin，用解析脚本验证 我->要 / 要->上班 / 上班->了 count>0，并分发到 build/Release。",
+    "status": "completed",
+    "depends_on": [],
+    "result_summary": null,
+    "meta_data": null,
+    "selected_model_id": null
+  },
+  {
+    "id": "seg_lm",
+    "content": "把 bigram 接入 BuildSentence 的 DP 切分路径（状态带前词，条件概率引导切分）",
+    "activeForm": "把 bigram 接入 DP 切分路径",
+    "description": "改造 BuildSentence：DP 状态记录到达该位置的最后一个词，转移时对\"拆成单字/换成相邻词\"结合 log P(w2|w1) 打分，让常用词合并、非常用相邻被惩罚（避免拆词），同时让\"要\"这类功能词真正参与切分。注意 §12 教训：条件概率用于切分需真负分惩罚拆词，与重建选字的 log(1+P·K) 不同。",
+    "status": "in_progress",
+    "depends_on": [],
+    "result_summary": null,
+    "meta_data": null,
+    "selected_model_id": null
+  },
+  {
+    "id": "bench",
+    "content": "全基准验证（basic/hard/long/deep）并调参，任一回归即回退",
+    "activeForm": "跑全基准并调参",
+    "description": "改动后跑 bench-basic-118/hard-61/long-40/deep，红线=basic 118/118, hard 不得低于60/61, long 不降且目标 woyaoshangbanle→我要上班了, deep 不回归。",
+    "status": "pending",
+    "depends_on": [],
+    "result_summary": null,
+    "meta_data": null,
+    "selected_model_id": null
+  },
+  {
+    "id": "doc",
+    "content": "更新 docs/长句整句-评估方案.md 记录本轮切分根治的定位、语料、算法与结果",
+    "activeForm": "更新评估文档",
+    "description": "新增一节记录 woyaoshangbanle 的 DP 切分根治：根因(诊断日志)、三段启发式证伪、bigram进切分的实现、语料补充、基准结果。历史结论保留原文，用新节修订。",
+    "status": "pending",
+    "depends_on": [],
+    "result_summary": null,
+    "meta_data": null,
+    "selected_model_id": null
+  }
+]

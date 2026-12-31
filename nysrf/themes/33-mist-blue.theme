@@ -1,0 +1,23 @@
+[meta]
+name=薄雾蓝
+[window]
+bg=gradient(#f5faff,#e0eeff,180)
+border=#c8e0f8
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#3f96d6
+highlight=#64b5f6
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#33465c
+firstColor=#64b5f6
+numberColor=#96b5cc
+divider=#302A3140
+selectStyle=tint

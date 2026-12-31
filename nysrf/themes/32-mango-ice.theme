@@ -1,0 +1,23 @@
+[meta]
+name=芒果冰
+[window]
+bg=gradient(#fffbf0,#ffeec2,180)
+border=#ffe49a
+radius=14
+padX=12
+padY=9
+shadow=1
+[composition]
+font=Microsoft YaHei
+size=15
+color=#d99600
+highlight=#ffb300
+[candidate]
+font=Microsoft YaHei
+size=14
+firstSize=16
+color=#584e2f
+firstColor=#ffb300
+numberColor=#c9b478
+divider=#302A3140
+selectStyle=tint
