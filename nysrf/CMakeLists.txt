@@ -42,19 +42,25 @@ add_executable(server WIN32
   server/nysrf_server.rc
   server/candwindow.cpp
   server/settings.cpp
-  server/capture.cpp)
+  server/capture.cpp
+  server/update.cpp)
 set_target_properties(server PROPERTIES OUTPUT_NAME "nysrf_server")
 # UIAccess：清单里声明 uiAccess=true。签名并在 Program Files 下运行时，
 # 进程进入最高 z-band ZBID_UIACCESS，候选窗才能盖在开始菜单之上。
 target_link_options(server PRIVATE "/MANIFESTUAC:level='asInvoker' uiAccess='true'")
 set_property(TARGET server PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded")
 target_compile_options(server PRIVATE /MT)
-target_link_libraries(server PRIVATE d2d1 dwrite windowscodecs user32 gdi32 shell32 advapi32 ole32)
+file(STRINGS "${CMAKE_SOURCE_DIR}/tools/version.txt" NYSRF_VERSION_RAW LIMIT_COUNT 1)
+string(STRIP "${NYSRF_VERSION_RAW}" NYSRF_VERSION)
+target_compile_definitions(server PRIVATE "NYSRF_VERSION=L\"${NYSRF_VERSION}\"")
+target_link_libraries(server PRIVATE d2d1 dwrite windowscodecs user32 gdi32 shell32 advapi32 ole32 winhttp)
 target_include_directories(server PRIVATE ${CMAKE_SOURCE_DIR})
 # 主题随 exe 分发（server 按 exe 目录查找皮肤）
 add_custom_command(TARGET server POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_directory
-          ${CMAKE_SOURCE_DIR}/themes $<TARGET_FILE_DIR:server>/themes)
+          ${CMAKE_SOURCE_DIR}/themes $<TARGET_FILE_DIR:server>/themes
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+          ${CMAKE_SOURCE_DIR}/tools/version.txt $<TARGET_FILE_DIR:server>/version.txt)
 
 # 常驻隐藏守护进程：登录启动，每 5 秒检查并拉起 nysrf_server.exe
 add_executable(watchdog WIN32 tools/watchdog.cpp)
@@ -87,6 +93,12 @@ add_executable(activate_ime tools/activate_ime.cpp)
 set_target_properties(activate_ime PROPERTIES WIN32_EXECUTABLE OFF)
 target_include_directories(activate_ime PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries(activate_ime PRIVATE ole32 uuid)
+
+add_executable(update_check tests/update_check.cpp server/update.cpp)
+set_target_properties(update_check PROPERTIES WIN32_EXECUTABLE OFF)
+target_compile_definitions(update_check PRIVATE "NYSRF_VERSION=L\"${NYSRF_VERSION}\"")
+target_include_directories(update_check PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries(update_check PRIVATE winhttp shell32 advapi32)
 
 add_executable(klprobe tools/klprobe.cpp)
 set_target_properties(klprobe PROPERTIES WIN32_EXECUTABLE OFF)

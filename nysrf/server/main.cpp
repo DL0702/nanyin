@@ -10,6 +10,7 @@
 #include "server/theme.h"
 #include "server/settings.h"
 #include "server/capture.h"
+#include "server/update.h"
 
 #define NYSRF_WM_TRAY (WM_APP + 2)
 #define NYSRF_WM_STATE (WM_APP + 1) // 与 pipe_server.h 保持一致
@@ -241,6 +242,9 @@ void UiShowMenuAt(HWND from) {
                 kSelectNames[i]);
   AppendMenuW(m, MF_POPUP, (UINT_PTR)sel, L"选中高亮(&H)");
   AppendMenuW(m, MF_SEPARATOR, 0, nullptr);
+  AppendMenuW(m, MF_STRING, 303, L"检查更新(&U)");
+  AppendMenuW(m, MF_STRING | (UpdateAutoOn() ? MF_CHECKED : 0), 304, L"自动检查更新(&A)");
+  AppendMenuW(m, MF_SEPARATOR, 0, nullptr);
   AppendMenuW(m, MF_STRING, 999, L"退出(&X)");
   POINT pt;
   GetCursorPos(&pt);
@@ -338,10 +342,57 @@ static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         NysrfShiftTimerTick();
         static unsigned stTick = 0;
         if (++stTick % 8 == 0) UiRefreshStatusVisibility(); // ~500ms：全屏等外部条件变化后重估状态栏
+      } else if (wp == 2) {
+        UpdateOnTimer();
       }
       return 0;
+    case NYSRF_WM_UPDATE: {
+      UpdateInfo* info = (UpdateInfo*)lp;
+      if (!info) return 0;
+      UpdateApplyResult(info);
+      SettingsRefresh();
+      if (info->ok && info->newer) {
+        const std::wstring seen = []() {
+          wchar_t buf[64] = {};
+          DWORD cb = sizeof(buf);
+          if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\nysrf", L"LastNotifiedRelease",
+                           RRF_RT_REG_SZ, nullptr, buf, &cb) == ERROR_SUCCESS)
+            return std::wstring(buf);
+          return std::wstring();
+        }();
+        const bool already = !info->manual && seen == info->remote;
+        if (!already) {
+          NOTIFYICONDATAW tip = g_nid;
+          tip.uFlags = NIF_INFO;
+          wcscpy_s(tip.szInfoTitle, L"nysrf 有新版本");
+          std::wstring body = L"当前 " + info->local + L"，最新 " + info->remote + L"。点击打开下载页。";
+          wcsncpy_s(tip.szInfo, body.c_str(), _TRUNCATE);
+          tip.dwInfoFlags = NIIF_INFO;
+          Shell_NotifyIconW(NIM_MODIFY, &tip);
+          HKEY hk;
+          if (RegCreateKeyW(HKEY_CURRENT_USER, L"Software\\nysrf", &hk) == ERROR_SUCCESS) {
+            RegSetValueExW(hk, L"LastNotifiedRelease", 0, REG_SZ, (const BYTE*)info->remote.c_str(),
+                           (DWORD)(info->remote.size() + 1) * 2);
+            RegCloseKey(hk);
+          }
+        }
+        if (info->manual) {
+          std::wstring ask = L"发现新版本 " + info->remote + L"（当前 " + info->local +
+                             L"）。\n是否打开下载页面？";
+          if (MessageBoxW(h, ask.c_str(), L"nysrf 检查更新", MB_YESNO | MB_ICONINFORMATION) == IDYES)
+            UpdateOpenPage();
+        }
+      } else if (info->manual) {
+        std::wstring msg = info->ok ? (L"当前已是最新版本 " + info->local)
+                                    : (info->error.empty() ? L"检查更新失败" : info->error);
+        MessageBoxW(h, msg.c_str(), L"nysrf 检查更新", MB_OK | MB_ICONINFORMATION);
+      }
+      delete info;
+      return 0;
+    }
     case NYSRF_WM_TRAY:
       if (lp == WM_RBUTTONUP || lp == WM_LBUTTONUP) UiShowMenuAt(h);
+      else if (lp == NIN_BALLOONUSERCLICK) UpdateOpenPage();
       return 0;
     case WM_COMMAND:
       switch (LOWORD(wp)) {
@@ -380,6 +431,12 @@ static LRESULT CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
           g_engineShared.fuzzy = on;
           return 0;
         }
+        case 303:
+          UpdateCheckNow(true);
+          return 0;
+        case 304:
+          UpdateSetAuto(!UpdateAutoOn());
+          return 0;
         case 500:
           OpenSettingsDialog();
           return 0;
@@ -545,6 +602,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int) {
   // 鼠标钩子：Shift 独击判断要排除"按住 Shift 在点选/框选/滚轮"
   g_mouseHook = SetWindowsHookExW(WH_MOUSE_LL, NysrfMouseHookProc, GetModuleHandleW(nullptr), 0);
   CaptureStartup(g_hMainUi); // 截图：按注册表配置挂全局快捷键（设置窗「属性设置」页可改）
+  UpdateInit(g_hMainUi);
 
   MSG msg;
   while (GetMessageW(&msg, nullptr, 0, 0)) {
@@ -553,6 +611,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int) {
     DispatchMessageW(&msg);
   }
   NysrfPipeStop();
+  UpdateShutdown();
   UiShutdown();
   return 0;
 }

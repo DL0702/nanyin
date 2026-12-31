@@ -19,6 +19,7 @@
 #include "server/engine.h"
 #include "server/capture.h"
 #include "server/pipe_server.h" // NysrfQueryEnglish / NysrfSetTraditional 等设置存取
+#include "server/update.h"
 
 // 【用户主题目录】%APPDATA%\nysrf\themes —— 与官方 themes\ 分开存放，
 // 升级安装时官方目录会被 payload 覆盖，放这里才不会被冲掉；同名时用户主题优先。
@@ -472,6 +473,8 @@ enum {
   R_STIND = 940,    // 显示输入法指示器
   R_STDOCK = 950,   // 状态栏嵌入语言栏
   R_STFS = 960,     // 全屏隐藏状态栏
+  R_AUTOUPDATE = 970,
+  R_CHECKUPDATE = 971,
 };
 
 void Render() {
@@ -1183,6 +1186,33 @@ void Render() {
          ColF(kText));
     Text(g_rt, L"关闭后英文模式恢复为一律直通，不再候选英文单词", 12.5f,
          D2D1::RectF(CX, M + 150, CX + 560, M + 178), ColF(kMuted));
+
+    Text(g_rt, L"更新", 14.0f, D2D1::RectF(CX, M + 220, CX + 200, M + 250), ColF(kText),
+         DWRITE_FONT_WEIGHT_SEMI_BOLD);
+    std::wstring verLine = L"当前版本 " + UpdateLocalVersion();
+    Text(g_rt, verLine, 13.0f, D2D1::RectF(CX, M + 258, CX + 420, M + 286), ColF(kText));
+    Text(g_rt, UpdateStatusText(), 12.5f, D2D1::RectF(CX, M + 288, CX + 520, M + 314), ColF(kMuted));
+
+    Text(g_rt, L"自动检查更新", 13.0f, D2D1::RectF(CX, M + 330, CX + 240, M + 362), ColF(kText));
+    RECT autoRc{(int)CX + 250, (int)M + 334, (int)CX + 296, (int)M + 360};
+    g_regions.push_back({autoRc, R_AUTOUPDATE});
+    DrawToggle(g_rt, D2D1::RectF((float)autoRc.left, (float)autoRc.top, (float)autoRc.right,
+                                 (float)autoRc.bottom),
+               UpdateAutoOn(), acc);
+
+    RECT btn{(int)CX, (int)M + 380, (int)CX + 120, (int)M + 414};
+    g_regions.push_back({btn, R_CHECKUPDATE});
+    ID2D1SolidColorBrush* btnBr = nullptr;
+    g_rt->CreateSolidColorBrush(g_hover == R_CHECKUPDATE ? acc : ColF(RGB(236, 240, 245)), &btnBr);
+    if (btnBr) {
+      FillRound(g_rt, D2D1::RectF((float)btn.left, (float)btn.top, (float)btn.right, (float)btn.bottom),
+                8.0f, btnBr);
+      btnBr->Release();
+    }
+    Text(g_rt, L"检查更新", 13.0f,
+         D2D1::RectF((float)btn.left, (float)btn.top, (float)btn.right, (float)btn.bottom),
+         g_hover == R_CHECKUPDATE ? D2D1::ColorF(1, 1, 1) : ColF(kText), DWRITE_FONT_WEIGHT_NORMAL,
+         DWRITE_TEXT_ALIGNMENT_CENTER);
   } else if (g_page == 2) {
     // ---- 属性设置页：输出形态 + 状态栏 + 截图（版式对齐参考图：行式 + 分隔线 +
     //      右侧控件，子行缩进；禁用行置灰） ----
@@ -1549,6 +1579,18 @@ void OnClick(int id) {
       if (e) SLog("render crash in ensuggest");
       return;
     }
+    case R_AUTOUPDATE: {
+      UpdateSetAuto(!UpdateAutoOn());
+      DWORD e = RenderSEH();
+      if (e) SLog("render crash in autoupdate");
+      return;
+    }
+    case R_CHECKUPDATE: {
+      UpdateCheckNow(true);
+      DWORD e = RenderSEH();
+      if (e) SLog("render crash in checkupdate");
+      return;
+    }
     case R_SHOT_ENABLE: {
       g_shotOn = !g_shotOn;
       RegSetDword(L"Screenshot", g_shotOn ? 1 : 0);
@@ -1726,6 +1768,12 @@ bool EnsureD2D() {
 }
 
 } // namespace
+
+void SettingsRefresh() {
+  if (!g_wnd) return;
+  DWORD e = RenderSEH();
+  if (e) SLog("render crash in update refresh");
+}
 
 void OpenSettingsDialog() {
   if (g_wnd) {

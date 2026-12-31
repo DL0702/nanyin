@@ -54,6 +54,7 @@ Set-Content (Join-Path $stage 'version.txt') $Version -Encoding ASCII -NoNewline
 Copy-Item (Join-Path $rel 'nysrf.dll')        (Join-Path $payload 'nysrf64.dll') -Force
 if ($have32) { Copy-Item (Join-Path $rel32 'nysrf.dll') (Join-Path $payload 'nysrf32.dll') -Force }
 Copy-Item (Join-Path $rel 'nysrf_server.exe') $payload -Force
+Set-Content (Join-Path $payload 'version.txt') $Version -Encoding ASCII -NoNewline
 $dataRoot = Join-Path $root 'data'
 $uninst = Join-Path $rel 'uninstall.exe'
 if (Test-Path $uninst) { Copy-Item $uninst $payload -Force } else { Write-Warning 'uninstall.exe missing' }
